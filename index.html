@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell360 – Assistência Técnica a Domicílio | Joinville e Araquari</title>
+<meta name="description" content="Buscamos, consertamos e entregamos seu celular. Manutenção especializada para todas as marcas, com orçamento sem compromisso. Atendemos Joinville e Araquari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#0B0705;color:#F3ECE5;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+
+  /* ── animations ── */
+  @keyframes glowPulse{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+  @keyframes floatY{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-16px) rotate(-7deg)}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  @keyframes sweep{0%{left:-60%}50%{left:160%}100%{left:160%}}
+  @keyframes ctaGlow{0%,100%{box-shadow:0 16px 40px rgba(31,183,85,.4)}50%{box-shadow:0 16px 56px rgba(31,183,85,.66)}}
+  @keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes ticker{0%,42%{transform:translateY(0)}50%,92%{transform:translateY(-16px)}100%{transform:translateY(0)}}
+  @keyframes fillBar{0%{transform:scaleX(0)}50%{transform:scaleX(1)}82%{transform:scaleX(1)}83%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+  /* ── hover helpers ── */
+  .btn-wa:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-hero:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .btn-cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .btn-area:hover{transform:translateY(-2px)}
+  .svc-card:hover{border-color:rgba(255,138,61,.35)!important;background:rgba(255,122,31,.06)!important}
+
+  /* ── select reset ── */
+  select option{background:#1a120c;color:#EFE7DF}
+
+  /* chip toggle states via JS class */
+  .chip-on{background:rgba(255,122,31,.16)!important;border:1px solid rgba(255,138,61,.5)!important;color:#FFB07A!important}
+  .chip-off{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.1)!important;color:#B0A296!important}
+</style>
+</head>
+<body>
+
+<div style="position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 24px">
+
+  <!-- ===== TOP BAR ===== -->
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 0;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(11,7,5,.92),rgba(11,7,5,.55) 70%,rgba(11,7,5,0))">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,#FF7A1F,#E0490A);box-shadow:0 8px 24px rgba(255,106,20,.35)">
+        <svg width="19" height="26" viewBox="0 0 19 26" fill="none"><rect x="1" y="1" width="17" height="24" rx="3.5" stroke="#0B0705" stroke-width="2"/><circle cx="9.5" cy="21" r="1.6" fill="#0B0705"/></svg>
+      </div>
+      <div style="line-height:1">
+        <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.5px;background:linear-gradient(100deg,#ffffff,#eef0f2 30%,#a7abb2 50%,#ffffff 72%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6.5s linear infinite">Cell360</div>
+        <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:600;margin-top:3px">Assistência Técnica</div>
+      </div>
+    </div>
+    <a id="wa-header" href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" class="btn-wa" style="display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;background:#1FB755;color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 8px 22px rgba(31,183,85,.32);transition:all .18s">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.477-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section style="position:relative;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:46px 0 70px">
+    <div style="position:absolute;left:62%;top:46%;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,20,.55) 0%,rgba(196,74,10,.28) 32%,rgba(11,7,5,0) 66%);filter:blur(8px);z-index:0;animation:glowPulse 7s ease-in-out infinite;pointer-events:none;transform:translate(-50%,-50%)"></div>
+
+    <div style="position:relative;z-index:2;flex:1 1 340px;min-width:300px" data-reveal>
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,138,61,.32);background:rgba(255,106,20,.08);font-size:12.5px;font-weight:600;letter-spacing:.3px;color:#FFB07A;margin-bottom:24px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#1FB755;box-shadow:0 0 8px #1FB755"></span>
+        Atendimento a domicílio · Sem loja física
+      </div>
+      <h1 style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(40px,6vw,58px);line-height:1.04;letter-spacing:-1.6px;color:#FBF6F1;margin-bottom:22px">Seu celular <span style="color:#FF7A1F">novo</span> ainda hoje.</h1>
+      <p style="font-size:17.5px;line-height:1.6;color:#C2B4A8;max-width:480px;margin-bottom:34px"><b style="color:#EADFD5">Buscamos, consertamos e entregamos</b> seu aparelho. Manutenção especializada para todas as marcas, com orçamento sem compromisso.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:30px">
+        <a href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" class="btn-hero" style="display:inline-flex;align-items:center;gap:11px;padding:16px 26px;border-radius:14px;background:#1FB755;color:#fff;font-weight:700;font-size:16px;box-shadow:0 12px 30px rgba(31,183,85,.34);transition:all .18s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.477-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Faça já um orçamento
+        </a>
+        <a href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" style="display:inline-flex;flex-direction:column;line-height:1.15;padding:4px 8px">
+          <span style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8C7C70;font-weight:600">Chame no WhatsApp</span>
+          <span style="font-family:'Sora',sans-serif;font-size:21px;font-weight:700;color:#F3ECE5">(47) 9 9258-5953</span>
+        </a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:9px">
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#B6A89C;padding:6px 0;font-weight:500">✓ Todas as marcas</span>
+        <span style="width:4px;height:4px;border-radius:50%;background:#5a4a3e;align-self:center"></span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#B6A89C;padding:6px 0;font-weight:500">✓ Orçamento sem compromisso</span>
+        <span style="width:4px;height:4px;border-radius:50%;background:#5a4a3e;align-self:center"></span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#B6A89C;padding:6px 0;font-weight:500">✓ Busca e entrega</span>
+      </div>
+    </div>
+
+    <!-- phone visual -->
+    <div style="position:relative;z-index:2;flex:1 1 300px;min-width:280px;display:flex;justify-content:center;align-items:center;min-height:440px" data-reveal>
+      <div style="position:relative;width:218px;height:438px;border-radius:38px;background:linear-gradient(155deg,#23262b,#0e0f12);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.06);animation:floatY 6s ease-in-out infinite">
+        <div style="position:absolute;inset:9px;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 70% 30%,#FF7A1F 0%,#C24A0A 38%,#1a0d06 78%)">
+          <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%)"></div>
+          <div style="position:absolute;top:0;left:-60%;width:55%;height:100%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0));transform:skewX(-18deg);animation:sweep 3.2s cubic-bezier(.65,0,.35,1) infinite;pointer-events:none"></div>
+          <div style="position:absolute;top:13px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-family:'Sora',sans-serif;font-size:11px;font-weight:600">
+            <span>9:41</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;opacity:.92">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="#fff" opacity=".6"/><rect x="2" y="2" width="14" height="7" rx="1.2" fill="#fff"/><rect x="19.6" y="3.5" width="1.5" height="4" rx=".7" fill="#fff" opacity=".6"/></svg>
+            </span>
+          </div>
+          <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:999px;background:rgba(0,0,0,.55)"></div>
+          <div style="position:absolute;top:50%;left:0;right:0;transform:translateY(-60%);display:flex;flex-direction:column;align-items:center;gap:13px">
+            <div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.16);box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.28)">
+              <svg width="25" height="34" viewBox="0 0 19 26" fill="none"><rect x="1" y="1" width="17" height="24" rx="3.5" stroke="#fff" stroke-width="2"/><circle cx="9.5" cy="21" r="1.6" fill="#fff"/></svg>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4);line-height:1">Cell360</div>
+              <div style="font-size:8px;letter-spacing:2.5px;color:rgba(255,255,255,.88);text-transform:uppercase;margin-top:6px">Assistência Técnica</div>
+            </div>
+          </div>
+          <div style="position:absolute;left:50%;transform:translateX(-50%);bottom:52px;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(12,14,17,.6);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.3)">
+            <div style="position:absolute;inset:0;background:linear-gradient(90deg,#1FB755,#28cc69);transform-origin:left center;transform:scaleX(0);animation:fillBar 3.2s cubic-bezier(.65,0,.35,1) infinite"></div>
+            <svg style="position:relative;z-index:1" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span style="position:relative;z-index:1">Consertar celular</span>
+          </div>
+          <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:92px;height:4px;border-radius:999px;background:rgba(255,255,255,.5)"></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:200px;height:34px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);filter:blur(6px)"></div>
+    </div>
+  </section>
+
+  <!-- ===== COMO FUNCIONA ===== -->
+  <section style="padding:24px 0 70px">
+    <div style="text-align:center;margin-bottom:46px" data-reveal>
+      <div style="font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:700;margin-bottom:12px">Como funciona</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,36px);letter-spacing:-1px;color:#FBF6F1">Você não sai de casa.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+
+      <!-- step 1 -->
+      <div style="position:relative;padding:32px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="position:absolute;top:22px;right:24px;font-family:'Sora',sans-serif;font-weight:800;font-size:42px;color:rgba(255,122,31,.16);line-height:1">01</div>
+        <div style="display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(150deg,rgba(255,122,31,.22),rgba(255,122,31,.06));border:1px solid rgba(255,138,61,.25);color:#FF8A3D;margin-bottom:20px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:#F6F0EA;margin-bottom:9px">Buscamos</h3>
+        <p style="font-size:14.5px;line-height:1.55;color:#B0A296">Você chama no WhatsApp e combinamos a retirada. Buscamos o aparelho onde você estiver.</p>
+      </div>
+
+      <!-- step 2 -->
+      <div style="position:relative;padding:32px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="position:absolute;top:22px;right:24px;font-family:'Sora',sans-serif;font-weight:800;font-size:42px;color:rgba(255,122,31,.16);line-height:1">02</div>
+        <div style="display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(150deg,rgba(255,122,31,.22),rgba(255,122,31,.06));border:1px solid rgba(255,138,61,.25);color:#FF8A3D;margin-bottom:20px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.3L3 18v3h3l6.4-6.4a4 4 0 0 0 5.3-5.4l-2.5 2.5-2-2 2.5-2.4z"/></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:#F6F0EA;margin-bottom:9px">Consertamos</h3>
+        <p style="font-size:14.5px;line-height:1.55;color:#B0A296">Diagnóstico e reparo técnico especializado, com orçamento aprovado antes de tudo.</p>
+      </div>
+
+      <!-- step 3 -->
+      <div style="position:relative;padding:32px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="position:absolute;top:22px;right:24px;font-family:'Sora',sans-serif;font-weight:800;font-size:42px;color:rgba(255,122,31,.16);line-height:1">03</div>
+        <div style="display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(150deg,rgba(255,122,31,.22),rgba(255,122,31,.06));border:1px solid rgba(255,138,61,.25);color:#FF8A3D;margin-bottom:20px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:#F6F0EA;margin-bottom:9px">Entregamos</h3>
+        <p style="font-size:14.5px;line-height:1.55;color:#B0A296">Devolvemos seu celular pronto na sua porta, testado e funcionando como novo.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SERVIÇOS ===== -->
+  <section style="padding:34px 0 70px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 28px;margin-bottom:38px" data-reveal>
+      <div>
+        <div style="font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:700;margin-bottom:12px">Serviços</div>
+        <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,36px);letter-spacing:-1px;color:#FBF6F1;max-width:560px">Fazemos de tudo no seu aparelho</h2>
+      </div>
+      <p style="font-size:14px;color:#9C8E82;max-width:300px;line-height:1.5;margin-top:31px">Smartphones e tablets de todas as marcas. Reparo de placa por bancada parceira especializada.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">📱</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Troca de tela</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Display e touch</div></div>
+      </div>
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">🔋</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Bateria</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Troca e calibração</div></div>
+      </div>
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">🔌</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Conector de carga</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Não carrega? Resolvemos</div></div>
+      </div>
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">💧</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Dano por líquido</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Limpeza e recuperação</div></div>
+      </div>
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">🔊</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Áudio e câmera</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Alto-falante, microfone, lentes</div></div>
+      </div>
+
+      <div class="svc-card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:all .18s" data-reveal>
+        <span style="font-size:22px">🛠️</span>
+        <div><div style="font-weight:700;font-size:15px;color:#EFE7DF">Reparo de placa</div><div style="font-size:12.5px;color:#998b7f;margin-top:2px">Bancada parceira especializada</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ORÇAMENTO IA (EM BREVE) ===== -->
+  <section style="padding:34px 0 70px">
+    <div data-reveal style="position:relative;overflow:hidden;border-radius:26px;padding:48px 44px;background:linear-gradient(135deg,#170f0a,#0c0805);border:1px solid rgba(255,138,61,.16)">
+      <div style="position:absolute;left:-90px;bottom:-110px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,20,.32),rgba(11,7,5,0) 65%);pointer-events:none"></div>
+      <div style="position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:48px;align-items:center">
+
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:700;margin-bottom:16px">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 10px #FF8A3D;animation:pulseDot 1.8s ease-in-out infinite"></span>
+            Em breve
+          </div>
+          <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,36px);letter-spacing:-1px;color:#FBF6F1;margin-bottom:16px">Orçamento automático com IA</h2>
+          <p style="font-size:16px;line-height:1.6;color:#BCAEA2;margin-bottom:28px;max-width:450px">Você informa <b style="color:#EADFD5">marca</b>, <b style="color:#EADFD5">modelo</b> e o <b style="color:#EADFD5">problema</b> — e uma inteligência artificial analisa tudo para te dar uma estimativa de orçamento na hora, sem espera.</p>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:13px">
+              <div style="flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:rgba(255,122,31,.14);border:1px solid rgba(255,138,61,.3);font-family:'Sora',sans-serif;font-weight:800;font-size:13px;color:#FF8A3D">1</div>
+              <span style="font-size:14.5px;color:#CDBFB4;font-weight:500">Escolha a marca e o modelo do aparelho</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px">
+              <div style="flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:rgba(255,122,31,.14);border:1px solid rgba(255,138,61,.3);font-family:'Sora',sans-serif;font-weight:800;font-size:13px;color:#FF8A3D">2</div>
+              <span style="font-size:14.5px;color:#CDBFB4;font-weight:500">Selecione o problema: bateria, carregamento, câmera, som ou outros</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px">
+              <div style="flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:rgba(255,122,31,.14);border:1px solid rgba(255,138,61,.3);font-family:'Sora',sans-serif;font-weight:800;font-size:13px;color:#FF8A3D">3</div>
+              <span style="font-size:14.5px;color:#CDBFB4;font-weight:500">A IA analisa e calcula a estimativa do seu orçamento</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- IA form mockup (interactive) -->
+        <div style="position:relative">
+          <div style="position:absolute;top:-12px;right:16px;z-index:3;padding:6px 13px;border-radius:999px;background:#FF7A1F;color:#1a0d06;font-size:11px;font-weight:800;letter-spacing:.5px;box-shadow:0 10px 24px rgba(255,106,20,.4)">EM BREVE</div>
+          <div style="border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);padding:24px;box-shadow:0 34px 64px rgba(0,0,0,.45)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;padding:9px 12px;border-radius:11px;background:rgba(255,122,31,.1);border:1px solid rgba(255,138,61,.22);font-size:11.5px;color:#FFB07A;font-weight:600">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFB07A" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Pré-visualização — recurso em desenvolvimento
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#F3ECE5">Orçamento na hora</div>
+              <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,122,31,.14);border:1px solid rgba(255,138,61,.3);font-size:11px;font-weight:700;color:#FFB07A">✦ IA</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+              <div>
+                <div style="font-size:11px;color:#998b7f;margin-bottom:7px;font-weight:600">Marca</div>
+                <div style="position:relative">
+                  <select id="sel-marca" style="width:100%;-webkit-appearance:none;appearance:none;padding:11px 30px 11px 13px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#EFE7DF;font-weight:600;font-family:'Manrope',sans-serif;cursor:pointer;outline:none;box-sizing:border-box">
+                    <option value="Apple">Apple</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Motorola">Motorola</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                    <option value="Realme">Realme</option>
+                    <option value="Outra">Outra</option>
+                  </select>
+                  <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.5;font-size:10px;color:#EFE7DF">▼</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#998b7f;margin-bottom:7px;font-weight:600">Modelo</div>
+                <div style="position:relative">
+                  <select id="sel-modelo" style="width:100%;-webkit-appearance:none;appearance:none;padding:11px 30px 11px 13px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#EFE7DF;font-weight:600;font-family:'Manrope',sans-serif;cursor:pointer;outline:none;box-sizing:border-box">
+                    <option>iPhone 11</option>
+                    <option>iPhone 12</option>
+                    <option>iPhone 13</option>
+                    <option>iPhone 14</option>
+                    <option>iPhone 15</option>
+                    <option>iPhone SE</option>
+                    <option>Outro</option>
+                  </select>
+                  <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.5;font-size:10px;color:#EFE7DF">▼</span>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:#998b7f;margin-bottom:10px;font-weight:600">Qual o problema? <span style="color:#7a6c60;font-weight:500">(selecione um ou mais)</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px" id="chips-wrap">
+              <span class="chip chip-on" data-key="Bateria" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">🔋 Bateria</span>
+              <span class="chip chip-off" data-key="Carregamento" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">🔌 Carregamento</span>
+              <span class="chip chip-off" data-key="Câmera" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">📷 Câmera</span>
+              <span class="chip chip-off" data-key="Som" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">🔊 Som</span>
+              <span class="chip chip-off" data-key="Outros" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">⚙️ Outros</span>
+            </div>
+            <textarea id="txt-desc" placeholder="Descreva o problema do aparelho…" rows="3" style="display:none;width:100%;resize:vertical;padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#EFE7DF;font-family:'Manrope',sans-serif;line-height:1.5;outline:none;margin-bottom:16px;box-sizing:border-box"></textarea>
+            <div style="display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:13px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);color:#8C7C70;font-weight:700;font-size:14px;cursor:not-allowed;user-select:none;margin-top:8px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C7C70" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Gerar orçamento com IA — em breve
+            </div>
+            <p style="font-size:12px;color:#8C7C70;text-align:center;line-height:1.5;margin-top:12px">A IA ainda está em desenvolvimento. Por enquanto, <a href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" style="color:#FF8A3D;font-weight:700">faça seu orçamento no WhatsApp</a>.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ÁREA DE ATENDIMENTO ===== -->
+  <section style="padding:34px 0 70px">
+    <div style="position:relative;overflow:hidden;border-radius:26px;padding:48px 44px;background:linear-gradient(135deg,#1a0f08,#0e0805);border:1px solid rgba(255,138,61,.16)" data-reveal>
+      <div style="position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,20,.4),rgba(11,7,5,0) 65%);pointer-events:none"></div>
+      <div style="position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;align-items:center">
+        <div>
+          <div style="font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:700;margin-bottom:12px">Onde atendemos</div>
+          <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(27px,4.2vw,34px);letter-spacing:-1px;color:#FBF6F1;margin-bottom:14px">Joinville e Araquari</h2>
+          <p style="font-size:15.5px;line-height:1.6;color:#BCAEA2;margin-bottom:24px">Buscamos e entregamos seu aparelho na sua casa ou no trabalho. Em dúvida se chega até você? Chame no WhatsApp que a gente combina.</p>
+          <a href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" class="btn-area" style="display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;background:#1FB755;color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 26px rgba(31,183,85,.3);transition:all .18s">Verificar minha região →</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-content:center">
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14.5px;font-weight:600;color:#EADFD5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF8A3D"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            Joinville
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14.5px;font-weight:600;color:#EADFD5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF8A3D"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            Araquari
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AVALIAÇÕES ===== -->
+  <section style="padding:34px 0 70px">
+    <div style="text-align:center;margin-bottom:42px" data-reveal>
+      <div style="font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#FF8A3D;font-weight:700;margin-bottom:12px">Clientes</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,36px);letter-spacing:-1px;color:#FBF6F1;margin-bottom:10px">Quem já consertou recomenda</h2>
+      <div style="display:inline-flex;align-items:center;gap:8px;color:#FFB07A;font-weight:600;font-size:15px">
+        <span style="letter-spacing:2px;color:#FF8A3D">★★★★★</span> <b style="color:#FBF6F1">4,9</b> de 5 no Google
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+
+      <div style="display:flex;flex-direction:column;padding:28px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="color:#FF8A3D;letter-spacing:2px;font-size:14px;margin-bottom:14px">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:#D6CABF;flex:1;margin-bottom:20px">"Atendimento muito rápido e eficiente. Meu aparelho foi devolvido no mesmo dia em perfeitas condições. Um profissional que eu recomendo."</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(150deg,#FF7A1F,#C24A0A);font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:16px">I</div>
+          <div>
+            <div style="font-weight:700;font-size:14.5px;color:#EFE7DF">Igor Gonçalves</div>
+            <div style="font-size:12px;color:#998b7f">Avaliação no Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;padding:28px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="color:#FF8A3D;letter-spacing:2px;font-size:14px;margin-bottom:14px">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:#D6CABF;flex:1;margin-bottom:20px">"Atendimento excelente e serviço de qualidade, troquei a tela do meu celular um A10 e ficou como se fosse novo."</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(150deg,#FF7A1F,#C24A0A);font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:16px">J</div>
+          <div>
+            <div style="font-weight:700;font-size:14.5px;color:#EFE7DF">Julia Guesser Devani</div>
+            <div style="font-size:12px;color:#998b7f">Avaliação no Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;padding:28px 26px;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07)" data-reveal>
+        <div style="color:#FF8A3D;letter-spacing:2px;font-size:14px;margin-bottom:14px">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:#D6CABF;flex:1;margin-bottom:20px">"O garoto é muito bom, faz o trabalho com paciência e eficiência. Super recomendo!"</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(150deg,#FF7A1F,#C24A0A);font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:16px">H</div>
+          <div>
+            <div style="font-weight:700;font-size:14.5px;color:#EFE7DF">Higoiara Lala</div>
+            <div style="font-size:12px;color:#998b7f">Avaliação no Google</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section style="padding:24px 0 90px">
+    <div style="position:relative;overflow:hidden;text-align:center;border-radius:28px;padding:64px 32px;background:radial-gradient(120% 140% at 50% -10%,rgba(255,106,20,.32),rgba(11,7,5,0) 60%),linear-gradient(180deg,#160d07,#0b0705);border:1px solid rgba(255,138,61,.18)" data-reveal>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,5vw,42px);letter-spacing:-1.4px;color:#FBF6F1;margin-bottom:16px">Faça já um orçamento</h2>
+      <p style="font-size:17px;color:#C2B4A8;max-width:440px;margin:0 auto 32px;line-height:1.55">Sem compromisso. Manda uma foto do problema no WhatsApp que a gente já te responde.</p>
+      <a href="https://wa.me/5547992585953?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Cell360%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20celular." target="_blank" rel="noopener" class="btn-cta" style="display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border-radius:16px;background:#1FB755;color:#fff;font-weight:800;font-size:18px;box-shadow:0 16px 40px rgba(31,183,85,.4);animation:ctaGlow 2.8s ease-in-out infinite;transition:all .18s">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.477-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        (47) 9 9258-5953
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="border-top:1px solid rgba(255,255,255,.07);padding:28px 0 44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,#FF7A1F,#E0490A);box-shadow:0 6px 16px rgba(255,106,20,.3)">
+        <svg width="15" height="20" viewBox="0 0 19 26" fill="none"><rect x="1" y="1" width="17" height="24" rx="3.5" stroke="#0B0705" stroke-width="2"/><circle cx="9.5" cy="21" r="1.6" fill="#0B0705"/></svg>
+      </div>
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#E8E0D8"><span style="background:linear-gradient(180deg,#fff,#edeff1 40%,#a7abb2 64%,#e2e4e7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800">Cell360</span> · Assistência Técnica</div>
+    </div>
+    <div style="font-size:13px;color:#8C7C70">Atendimento a domicílio · Joinville e região · <span id="footer-year"></span></div>
+  </footer>
+
+</div>
+
+<script>
+  /* ── footer year ── */
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  /* ── chip toggle (IA section) ── */
+  const MODELS = {
+    Apple:    ["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone SE","Outro"],
+    Samsung:  ["Galaxy A10","Galaxy A20","Galaxy A50","Galaxy S20","Galaxy S21","Galaxy S22","Outro"],
+    Motorola: ["Moto G","Moto G Power","Moto Edge","Moto One","Outro"],
+    Xiaomi:   ["Redmi Note 10","Redmi Note 11","Redmi Note 12","Poco X3","Outro"],
+    Realme:   ["Realme 8","Realme 9","Narzo","Outro"],
+    Outra:    ["Outro"],
+  };
+
+  const selMarca  = document.getElementById('sel-marca');
+  const selModelo = document.getElementById('sel-modelo');
+  const txtDesc   = document.getElementById('txt-desc');
+  let active = new Set(['Bateria']);
+
+  function rebuildModelos(marca) {
+    const opts = MODELS[marca] || ["Outro"];
+    selModelo.innerHTML = opts.map(m => `<option value="${m}">${m}</option>`).join('');
+  }
+
+  selMarca.addEventListener('change', () => rebuildModelos(selMarca.value));
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const key = chip.dataset.key;
+      if (active.has(key)) {
+        active.delete(key);
+        chip.classList.replace('chip-on','chip-off');
+      } else {
+        active.add(key);
+        chip.classList.replace('chip-off','chip-on');
+      }
+      txtDesc.style.display = active.has('Outros') ? 'block' : 'none';
+    });
+  });
+
+  /* ── scroll reveal ── */
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const reveals = Array.from(document.querySelectorAll('[data-reveal]'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.__revealed) return;
+        el.__revealed = true;
+        const sibs = Array.from(el.parentElement.children).filter(c => c.hasAttribute('data-reveal'));
+        const delay = Math.min(Math.max(sibs.indexOf(el), 0), 5) * 80;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        requestAnimationFrame(() => {
+          el.style.transition = `opacity .7s cubic-bezier(.2,.7,.2,1) ${delay}ms, transform .7s cubic-bezier(.2,.7,.2,1) ${delay}ms`;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
